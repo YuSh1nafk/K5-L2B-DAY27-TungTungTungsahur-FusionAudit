@@ -55,3 +55,11 @@
 |sequence_02 | 19 | 7 | cam01 | P1 | kiem track 7 va 9 co phai hai xe rieng khi da tach nhau | Hai xe tach nhau |
 | sequence_04 | 0 | 5 | cam05 | P4 | xac nhan co size_plausible track 5 frame 0-19 (l=9.50 m) | co dung: cum diem LiDAR va than xe chi co sedan thuong (~4.5-4.7 m), nhung cuboid 9.50 m bi keo thua khoang trong o ca 2 dau truoc sau va chieu thua sang trai tren cam05 -> loi nhan LBL |
 | sequence_04 | 5 | 90 | cam05 | P4 | xac nhan co no_support track 90 frame 4-11 (< 10 pts) | co dung: 0 diem LiDAR tren mat dat trong cuboid 3D va hinh chieu tren cam05 nam giua khoang mat duong trong giua xe vang va xe do, khong co xe that -> box ma LBL/MDL |
+| sequence_01 | 17 | 10 | cam01 | P2 | kiem track 10 cuoi sequence | vat khong con thay ro nhung cuboid con hien; nghi annotation, chua doi chieu LiDAR |
+| sequence_01 | 17 | 10 | cam03 | P2 | kiem track 10 cuoi sequence | vat khong con thay ro nhung cuboid con hien; nghi annotation, chua doi chieu LiDAR |
+| sequence_01 | 17 | 10 | cam05 | P2 | kiem track 10 cuoi sequence | vat khong con thay ro nhung cuboid con hien; nghi annotation, chua doi chieu LiDAR |
+| sequence_01 | 19 | 10 | cam01 | P2 | kiem track 10 cuoi sequence | vat khong con thay ro nhung cuboid con hien; nghi annotation, chua doi chieu LiDAR |
+| sequence_01 | 19 | 10 | cam03 | P2 | kiem track 10 va co calib_step | vat track 10 khong con thay ro; nhieu cuboid tren cam03 bi lech |
+| sequence_01 | 19 | 10 | cam05 | P2 | kiem track 10 cuoi sequence | vat khong con thay ro nhung cuboid con hien; nghi annotation, chua doi chieu LiDAR |
+
+**P2 — cần P3 đối chiếu:** Ngoài sáu lượt track 10 trên, đã xem cam03 frame 8 để kiểm `calib_step`; chưa xác nhận `track_id` đại diện nên chưa thêm dòng vào bảng. Track 3 frame 10 đã xem box 3D; chưa xác nhận có mở ảnh camera nào cho lượt này. Tổng tối thiểu 7 tổ hợp ảnh seq01, không tính trùng cam03 frame 19. Sáu lượt gắn track 10 vượt giới hạn 3 lượt/track; báo P3 và coach xử lý, không tự đổi track hoặc bỏ lượt. Người xem xác nhận hai cờ `calib_step`, `size_drift` đúng; nghi vấn track 10 chưa xác minh LiDAR.
