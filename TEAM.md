@@ -26,9 +26,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 1, 2, 3, 4, 5, 6 (tốc độ trung vị 0,36–0,58 m/s)
+- Xe chạy track: 7, 8, 9, 10 (6,77–13,36 m/s)
+- Nhân chứng đang bất đồng (nếu có): Không. Ở frame 0, điểm LiDAR, ảnh và cuboid khớp nhau trên cả cam01, cam03, cam05 (cam03 chỉ lệch từ frame 8, xem cờ `calib_step` trong `flags_01.csv`).
 
 ## Cá nhân
 
