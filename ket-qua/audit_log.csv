@@ -2,3 +2,10 @@ seq,frame,track_id,cam,reviewer,reason,finding
 sequence_03,3,10,cam05,P3,xac nhan co moving_only cam05 frame 0-9 (xe chay vs xe do),xe do lech rat nhe; xe chay cang gan cam cang lech nang -> xac nhan lech dong bo
 sequence_03,6,2,cam01,P3,xac nhan co yaw_flip track 2 frame 6-9,xac nhan mui ten huong 3D trong point cloud bi quay nguoc 180 do tu frame 6-9
 sequence_03,12,4,cam01,P3,xac nhan co implied_speed 84 m/s track 4 va 6 frame 11-12,xac nhan track 4 va track 6 bi doi ID cho nhau tai frame 12
+sequence_02,0,7,cam01,P1,kiem hai cuboid track 7 va 9 chong nhau 71% o frame 0 - khong luat nao bao,Khong ro
+sequence_02,19,7,cam01,P1,kiem track 7 va 9 co phai hai xe rieng khi da tach nhau,Hai xe tach nhau
+sequence_04,0,5,cam05,P4,xac nhan co size_plausible track 5 frame 0-19 (l=9.50 m),"co dung: cum diem LiDAR va than xe chi co sedan thuong (~4.5-4.7 m), nhung cuboid 9.50 m bi keo thua khoang trong o ca 2 dau truoc sau va chieu thua sang trai tren cam05 -> loi nhan LBL"
+sequence_04,5,90,cam05,P4,xac nhan co no_support track 90 frame 4-11 (< 10 pts),"co dung: 0 diem LiDAR tren mat dat trong cuboid 3D va hinh chieu tren cam05 nam giua khoang mat duong trong giua xe vang va xe do, khong co xe that -> box ma LBL/MDL"
+sequence_01,8,2,cam03,P2,kiem co calib_step cam03 frame 8-19,gan nhu tat ca track lech tren anh; track 2 duoc chon dai dien
+sequence_01,17,10,cam03,P2,kiem track 10 cuoi sequence,"vat khong con thay ro nhung cuboid con hien; nghi annotation, chua doi chieu LiDAR"
+sequence_01,19,10,cam03,P2,kiem track 10 va co calib_step,vat track 10 khong con thay ro; nhieu cuboid tren cam03 bi lech
