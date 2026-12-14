@@ -23,6 +23,13 @@
 - Một lần đổi ý khi thấy số liệu mới: khi P1 hạ `size_cv` xuống 0,015, seq03 track 4 và 6 bật thêm `size_drift` f12–19. Ban đầu mình coi là nhiễu vì cột `value` chỉ ghi “1%”; kiểm lại thấy `w` hoán đổi **1,93 ↔ 1,85 m** (4,2–4,4%) đúng lúc ID swap f12, nên giữ cờ và ghi rõ đây là hệ quả của cùng một sự kiện.
 - Dấu hiệu tin nhất để tách calibration và đồng bộ: so residual **xe đỗ** với **xe chạy** trên cùng camera. Calib lệch đều (seq01 cam03: 18,7 vs 20,5 px, chênh 1,8 px); đồng bộ chỉ lệch xe chạy (seq03 cam05: 1,9 vs 12,5 px, chênh 10,6 px).
 
+### Quan sát review seq01 và việc cần nhóm theo dõi
+
+- Người review quan sát từ frame 8 trở đi, hình chiếu cuboid của gần như tất cả track trên **cam03** bị lệch so với vật trong ảnh. Quan sát này ủng hộ cờ `calib_step`; cần đối chiếu xe đỗ, xe chạy và camera khác trước khi khẳng định nguyên nhân chỉ là calibration.
+- Tại frame 10, người review thấy box của **track 3** rộng hơn thân xe trong ảnh, phù hợp với nghi vấn `size_drift`. Dữ liệu kích thước cho thấy chiều dài tăng từ 4,352 lên 5,440 m; cảm nhận box rộng trên ảnh không tự xác định chiều nào của cuboid đã thay đổi.
+- Ngoài các cờ tự động, người review báo **track 10, frame 17–19**: vật không còn thấy rõ nhưng cuboid vẫn xuất hiện; hình chiếu lệch trên cả ba camera. Đây là **nghi vấn annotation**, chưa kết luận: cần đối chiếu điểm LiDAR và khả năng vật bị che khuất hoặc ra khỏi góc nhìn.
+- Gửi P3 ghi các lượt ảnh thực sự đã mở và quan sát tương ứng vào `audit_log.csv`; gửi P4 theo dõi nghi vấn track 10 trong báo cáo kiểm tra. Chưa cập nhật `checked/correct` trong `flags_01.csv` khi kết luận cuối của người review chưa được xác nhận rõ.
+
 ## 3. Bằng chứng
 
 - `ket-qua/track_health_01..04.csv` — bảng sức khỏe 41 track (đã push commit `e347c1e`).
