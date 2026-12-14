@@ -11,4 +11,8 @@ no_support_frames: 3    # lý do: 0,3 s để bỏ qua che khuất ngắn; seq 0
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+support_drop_ratio: 0.5         # lý do: seq 01-04 tỉ lệ số điểm so với 3 frame trước thấp nhất 0,716 (seq 02 track 7 frame 18, n = 680); 0,5 nằm dưới mức bình thường
+support_drop_baseline_min: 20   # lý do: bỏ qua box vốn đã ít điểm; seq 04 track 90 có 0 điểm, đã do no_support bắt
+support_drop_frames: 2          # lý do: cần 2 frame liền để loại nhiễu 1 frame
+car_height_width_ratio: [0.55, 1.1]  # lý do: 808 box seq 01-04 có h/w từ 0,754 đến 0,894; chừa biên cho loại xe khác
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, support_drop, height_width_ratio]

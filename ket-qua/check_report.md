@@ -13,12 +13,15 @@
 | yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | `track 2` frame 6–9 (nhảy `180°`); P3 xác nhận frame 6 `cam01` (mũi tên hướng 3D lật ngược) |
 | implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | `track 4 & 6` frame 11–12 (`84 m/s`); P3 xác nhận frame 12 `cam01` (2 track đổi ID cho nhau) |
 | no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track 90` frame 4–11 (`0 pts` LiDAR); P4 xác nhận frame 5 `cam05` (cuboid trống, mặt đường trống trên ảnh → box ma `LBL`/`MDL`) |
-| **Tổng (7 luật)** | **sequence 01–04** | **10** | **10** | **8** | **2** | **8/10** | Mọi luật đều đã xem toàn bộ số cờ báo (≤ 3 cờ/luật); đồng bộ `checked/correct` trong `flags_03..04.csv` và `audit_log.csv` do P2/P3 cập nhật |
+| support_drop (nhánh B) | sequence_01–04 | 0 | 0 | 0 | 0 | chưa có cờ | Tỉ lệ điểm LiDAR thấp nhất so với 3 frame trước là `0,716` (`seq02` `track 7` f18), chưa chạm ngưỡng `0,5`; chưa đo được precision |
+| height_width_ratio (nhánh B) | sequence_01–04 | 0 | 0 | 0 | 0 | chưa có cờ | `h/w` của 808 box nằm trong `0,754–0,894`, ngưỡng `0,55–1,1`; chưa đo được precision |
+| **Tổng (9 luật)** | **sequence 01–04** | **10** | **10** | **8** | **2** | **8/10** | Mọi luật đều đã xem toàn bộ số cờ báo (≤ 3 cờ/luật); đồng bộ `checked/correct` trong `flags_03..04.csv` và `audit_log.csv` do P2/P3 cập nhật |
 
 ## 2. Sequence sạch và điều chỉnh ngưỡng
 
-- **Sequence sạch:** `sequence_02` báo **0 cờ** trên cả 7 luật. Đối chiếu `track_health_02.csv` và độ lệch theo camera cho thấy `sequence_02` sạch thật: 10/10 track có `size_cv = 0`, `max_yaw_jump_deg = 0°`, `l_mean ∈ [4,21; 4,63] m`, tốc độ `≤ 13,06 m/s`; cả 3 camera có trung vị xe đỗ `1,6–2,1 px` và xe chạy `2,3–3,1 px` (0 frame vượt `0,5°`, 0 frame có hiệu chạy − đỗ `> 6,0 px`). P1 cũng đã mở kiểm chéo 2 lượt (`frame 0` và `frame 19`, `cam01`, `track 7 & 9`) xác nhận 2 xe tách nhau rõ ở frame 19, không phải lỗi trùng nhãn.
+- **Sequence sạch:** `sequence_02` báo **0 cờ** trên cả 9 luật. Đối chiếu `track_health_02.csv` và độ lệch theo camera cho thấy `sequence_02` sạch thật: 10/10 track có `size_cv = 0`, `max_yaw_jump_deg = 0°`, `l_mean ∈ [4,21; 4,63] m`, tốc độ `≤ 13,06 m/s`; cả 3 camera có trung vị xe đỗ `1,6–2,1 px` và xe chạy `2,3–3,1 px` (0 frame vượt `0,5°`, 0 frame có hiệu chạy − đỗ `> 6,0 px`). P1 cũng đã mở kiểm chéo 2 lượt (`frame 0` và `frame 19`, `cam01`, `track 7 & 9`) xác nhận 2 xe tách nhau rõ ở frame 19, không phải lỗi trùng nhãn.
 - **Điều chỉnh & kiểm soát ngưỡng:** So với mặc định (`scripts/thresholds.yaml`), nhóm đã siết `size_cv` từ `0,05` xuống `0,015` (kích hoạt lệch `> 3%`) và `v_max_car_ms` từ `50` xuống `30 m/s` dựa trên phân bố 41 track (`track_health_01..04.csv`), đồng thời giữ cố định `calib_deg: 0.5`. Khi chạy qua sequence sạch `sequence_02`, bộ ngưỡng vẫn cho **0 cờ sai**, chứng tỏ ngưỡng không quá chặt trên dữ liệu sạch nên nhóm giữ nguyên bộ ngưỡng trong `ket-qua/thresholds.yaml` để khóa `lock-d27` (ghi chú riêng rằng `size_cv = 0,015` nhạy đến mức sinh 2 cờ `size_drift` sai, hệ quả của vụ ID swap `seq03` track 4 & 6; nhóm chấp nhận để không bỏ sót trôi kích thước nhẹ 3–6%).
+- **Hai luật nhánh B:** bật `support_drop` và `height_width_ratio` trong `rules_on`. Chạy lại trên sequence 01–04 vẫn ra đúng 10 cờ cũ, không thêm cờ sai. Giới hạn: hai luật chưa bắt được lỗi nào trên dữ liệu thực hành, nên chưa có bằng chứng về khả năng phát hiện.
 
 ## 3. Phân biệt đồng bộ và calibration (có số px — Nhánh B)
 
