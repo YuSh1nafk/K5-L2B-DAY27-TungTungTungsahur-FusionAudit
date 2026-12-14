@@ -24,6 +24,8 @@ DEFAULTS = {
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
+    "support_drop_ratio": 0.5, "support_drop_baseline_min": 20,
+    "support_drop_frames": 2, "car_height_width_ratio": [0.55, 1.1],
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
 RULES = {}
@@ -201,6 +203,58 @@ def no_support(ctx):
                 bad.append(row["frame"])
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+@rule("support_drop")
+def support_drop(ctx):
+    """Detect a sustained point-count drop relative to three preceding consecutive frames.
+
+    Low baselines are ignored; occlusion or range changes can also cause a drop, so
+    this is a review candidate, not proof of an incorrect annotation.
+    """
+    th, out, clouds = ctx["th"], [], {}
+    for tid, rows in ctx["tracks"].items():
+        counts = []
+        for row in sorted(rows, key=lambda item: item["frame"]):
+            frame = row["frame"]
+            if frame not in clouds:
+                clouds[frame] = read_pcd_xyz(ctx["dir"] / f"lidar/{frame:06d}.pcd")
+            cloud = clouds[frame]
+            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]
+            counts.append((frame, points_in_box(above_floor, row)))
+        bad, ratios = [], {}
+        for i in range(3, len(counts)):
+            window = counts[i - 3:i + 1]
+            if any(b[0] != a[0] + 1 for a, b in zip(window, window[1:])):
+                continue
+            baseline = float(np.median([count for _, count in window[:3]]))
+            if baseline < th["support_drop_baseline_min"]:
+                continue
+            ratio = window[-1][1] / baseline
+            if ratio < th["support_drop_ratio"]:
+                bad.append(window[-1][0])
+                ratios[window[-1][0]] = ratio
+        for start, end in runs(bad, th["support_drop_frames"]):
+            lowest = min(ratios[f] for f in range(start, end + 1))
+            out.append(flag(ctx, "support", "support_drop",
+                            f"min {lowest:.0%} of preceding baseline", "", tid, start, end))
+    return out
+
+
+@rule("height_width_ratio")
+def height_width_ratio(ctx):
+    """Flag unusual height/width proportions; thresholds are provisional review gates."""
+    out = []
+    lo, hi = ctx["th"]["car_height_width_ratio"]
+    for tid, rows in ctx["tracks"].items():
+        ratios = {r["frame"]: r["h"] / r["w"] for r in rows if r["w"] > 0}
+        bad = [frame for frame, ratio in ratios.items() if not lo <= ratio <= hi]
+        for start, end in runs(bad):
+            worst = max((ratios[f] for f in range(start, end + 1)),
+                        key=lambda ratio: max(lo - ratio, ratio - hi))
+            out.append(flag(ctx, "label", "height_width_ratio",
+                            f"h/w={worst:.2f} (range {lo:.2f}-{hi:.2f})", "", tid, start, end))
     return out
 
 
