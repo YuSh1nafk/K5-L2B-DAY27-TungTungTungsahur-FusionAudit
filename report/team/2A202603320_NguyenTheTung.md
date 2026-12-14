@@ -27,7 +27,7 @@
 
 - Người review kiểm tra **cam03 frame 8 và 19** (hai đầu khoảng cờ) và thấy hình chiếu cuboid của gần như tất cả track bị lệch so với vật trong ảnh. Quan sát này ủng hộ cờ `calib_step`; không có nghĩa là đã xem từng frame ở giữa.
 - Tại frame 10, người review thấy box của **track 3** rộng hơn thân xe trong ảnh, phù hợp với nghi vấn `size_drift`. Dữ liệu kích thước cho thấy chiều dài tăng từ 4,352 lên 5,440 m; cảm nhận box rộng trên ảnh không tự xác định chiều nào của cuboid đã thay đổi.
-- Ngoài các cờ tự động, người review báo **track 10, frame 17 và 19** trên cả ba camera: vật không còn thấy rõ nhưng cuboid vẫn xuất hiện; hình chiếu lệch. Đây là **nghi vấn annotation**, chưa kết luận: cần đối chiếu điểm LiDAR và khả năng vật bị che khuất hoặc ra khỏi góc nhìn; frame 18 chưa được xác nhận là đã xem.
+- Ngoài các cờ tự động, người review đính chính đã xem **track 10, frame 17 và 19 trên cam03**: vật không còn thấy rõ nhưng cuboid vẫn xuất hiện; hình chiếu lệch. Đây là **nghi vấn annotation**, chưa kết luận: cần đối chiếu điểm LiDAR và khả năng vật bị che khuất hoặc ra khỏi góc nhìn; frame 18 và các camera khác chưa được xác nhận là đã xem.
 - Người review xác nhận hai cờ `calib_step` và `size_drift` đúng; đã ghi `checked=yes`, `correct=yes` trong `flags_01.csv`. Gửi P3 ghi các lượt ảnh thực sự đã mở và quan sát tương ứng vào `audit_log.csv`; gửi P4 theo dõi nghi vấn track 10 trong báo cáo kiểm tra.
 
 ## 3. Bằng chứng
