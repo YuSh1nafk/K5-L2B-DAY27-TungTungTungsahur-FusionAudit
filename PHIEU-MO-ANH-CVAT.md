@@ -51,4 +51,5 @@
 | sequence_03 | 3 | 10 | cam05 | P3 | xac nhan co moving_only cam05 frame 0-9 (xe chay vs xe do) | xe do lech rat nhe; xe chay cang gan cam cang lech nang -> xac nhan lech dong bo |
 | sequence_03 | 6 | 2 | cam01 | P3 | xac nhan co yaw_flip track 2 frame 6-9 | xac nhan mui ten huong 3D trong point cloud bi quay nguoc 180 do tu frame 6-9 |
 | sequence_03 | 12 | 4 | cam01 | P3 | xac nhan co implied_speed 84 m/s track 4 va 6 frame 11-12 | xac nhan track 4 va track 6 bi doi ID cho nhau tai frame 12 |
-| | | | | | | |
+|sequence_02 | 0 | 7 | cam01 | P1 | kiem hai cuboid track 7 va 9 chong nhau 71% o frame 0 - khong luat nao bao | Khong ro |
+|sequence_02 | 19 | 7 | cam01 | P1 | kiem track 7 va 9 co phai hai xe rieng khi da tach nhau | Hai xe tach nhau |
