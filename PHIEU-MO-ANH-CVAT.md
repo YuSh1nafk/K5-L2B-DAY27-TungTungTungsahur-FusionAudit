@@ -53,3 +53,5 @@
 | sequence_03 | 12 | 4 | cam01 | P3 | xac nhan co implied_speed 84 m/s track 4 va 6 frame 11-12 | xac nhan track 4 va track 6 bi doi ID cho nhau tai frame 12 |
 |sequence_02 | 0 | 7 | cam01 | P1 | kiem hai cuboid track 7 va 9 chong nhau 71% o frame 0 - khong luat nao bao | Khong ro |
 |sequence_02 | 19 | 7 | cam01 | P1 | kiem track 7 va 9 co phai hai xe rieng khi da tach nhau | Hai xe tach nhau |
+| sequence_04 | 0 | 5 | cam05 | P4 | xac nhan co size_plausible track 5 frame 0-19 (l=9.50 m) | co dung: cum diem LiDAR va than xe chi co sedan thuong (~4.5-4.7 m), nhung cuboid 9.50 m bi keo thua khoang trong o ca 2 dau truoc sau va chieu thua sang trai tren cam05 -> loi nhan LBL |
+| sequence_04 | 5 | 90 | cam05 | P4 | xac nhan co no_support track 90 frame 4-11 (< 10 pts) | co dung: 0 diem LiDAR tren mat dat trong cuboid 3D va hinh chieu tren cam05 nam giua khoang mat duong trong giua xe vang va xe do, khong co xe that -> box ma LBL/MDL |
