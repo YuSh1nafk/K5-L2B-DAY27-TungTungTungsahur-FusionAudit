@@ -19,7 +19,7 @@
   - Track thật thấp nhất **336 điểm**/box; track nghi ngờ **0 điểm**.
   - Camera sạch lệch tối đa **0,38°**; cam03 seq01 lệch **1,06–1,16°**.
 - P1 chốt lại `size_cv=0,015` và `v_max_car_ms=30` trong `ket-qua/thresholds.yaml`; mình pull commit `bb197bb` rồi chạy lại toàn bộ 4 sequence, thu được **10 cờ**, seq02 sạch.
-- Một cờ đã kiểm: **seq03 cam05 f0–9, `moving_only`**. Tại f3: xe đỗ **1,7 px**, xe chạy **15,5 px**, chênh **13,8 px**. Đã chiếu cuboid lên ảnh bằng `day27_geometry.py` (cùng công thức CVAT ≥ 2.84) và dựng task CVAT 96: xe đỗ bám box, xe chạy trượt theo hướng chuyển động — **cờ đúng**.
+- Một cờ đã kiểm: **seq03 cam05 f0–9, `moving_only`**. Tại f3: 5 track xe đỗ lệch **0,4–3,3 px**; track chạy T7 lệch **14,7 px**, T8 lệch **16,3 px** (T10 92,3 px ở rìa ảnh do méo ống kính). Đã chiếu cuboid lên ảnh bằng `day27_geometry.py` (cùng công thức CVAT ≥ 2.84) và dựng task CVAT 96: xe đỗ bám box, xe chạy T7/T8 trượt theo hướng chuyển động — **cờ đúng**.
 - Một lần đổi ý khi thấy số liệu mới: khi P1 hạ `size_cv` xuống 0,015, seq03 track 4 và 6 bật thêm `size_drift` f12–19. Ban đầu mình coi là nhiễu vì cột `value` chỉ ghi “1%”; kiểm lại thấy `w` hoán đổi **1,93 ↔ 1,85 m** (4,2–4,4%) đúng lúc ID swap f12, nên giữ cờ và ghi rõ đây là hệ quả của cùng một sự kiện.
 - Dấu hiệu tin nhất để tách calibration và đồng bộ: so residual **xe đỗ** với **xe chạy** trên cùng camera. Calib lệch đều (seq01 cam03: 18,7 vs 20,5 px, chênh 1,8 px); đồng bộ chỉ lệch xe chạy (seq03 cam05: 1,9 vs 12,5 px, chênh 10,6 px).
 
