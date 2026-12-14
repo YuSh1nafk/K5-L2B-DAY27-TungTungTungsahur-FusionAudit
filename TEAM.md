@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
+- Tên nhóm (mã nhóm): TungTungTungsahur
+- Lớp / Level: L2B
 - Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Repo nhóm: `K5-L2B-DAY27-TungTungTungsahur-FusionAudit`
 
 ## Thành viên
 
@@ -17,7 +17,7 @@
 |   2 | Nguyen The Tung    | 2A202603320  | Entity-Solo   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
 |   3 | Nguyen Huy Thien Hoa    | 2A202604035  | Mambo   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
 |   4 | Pham Trung Thanh    | 2A202604050  | thanhpham.tt74@gmail.com   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
-|   5 | Le Tuan Anh    | 2A202604064  | ...   | P5      | Điều phối (giữ giờ, 5 slide) |
+|   5 | Le Tuan Anh    | 2A202604064  | letuananhcntt05-star   | P5      | Điều phối (giữ giờ, 5 slide) |
 
 
 *(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
