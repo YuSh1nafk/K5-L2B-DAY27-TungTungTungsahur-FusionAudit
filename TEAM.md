@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): TungTungTungsahur
 - Lớp / Level: L2B
-- Nhánh thực hiện: A / B / C
+- Nhánh thực hiện: B
 - Repo nhóm: `K5-L2B-DAY27-TungTungTungsahur-FusionAudit`
 
 ## Thành viên
