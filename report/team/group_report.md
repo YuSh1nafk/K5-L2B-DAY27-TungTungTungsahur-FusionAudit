@@ -41,7 +41,20 @@ Chạy với ngưỡng và luật tại tag `lock-d27` (commit `9e62f76`), khôn
 | `implied_speed` | track 3 | 14–15 | 95 m/s | Đổi ID với track 8 (`LBL`) | Chưa kiểm |
 | `implied_speed` | track 8 | 14–15 | 91 m/s | Đổi ID với track 3 (`LBL`) | Chưa kiểm |
 
-Nhóm chưa mở ảnh nào của sequence 05 (0/3 cờ), nên chưa có precision cho sequence này và chưa kết luận nguyên nhân.
+Số đo từ `labels.json`, `detections_2d.json` và `calib_log.json` của sequence 05, không chạy lại bộ kiểm tra:
+
+| Camera | Frame | Xe đỗ (px) | Xe chạy (px) | Chạy − đỗ (px) |
+| --- | --- | ---: | ---: | ---: |
+| cam01 | 0–11 | 2,3 | 2,1 | −0,2 |
+| cam01 | 12–19 | 13,4 | 12,4 | −1,0 |
+| cam03 | 0–19 | 2,3 | 2,6 | +0,3 |
+| cam05 | 0–19 | 2,2 | 2,1 | −0,1 |
+
+- **cam01:** xe đỗ và xe chạy cùng lệch từ frame 12 rồi giữ nguyên, đúng dấu hiệu calibration. Ngoại tham số cam01 trong `calib_log.json` cũng đổi đúng tại frame 12.
+- **Track 3 và 8:** vị trí track 8 ở frame 15 chỉ cách track 3 ở frame 14 là 0,04 m; track 3 ở frame 15 cách track 8 ở frame 14 là 0,65 m. Chiều dài hai cuboid cũng hoán đổi (4,40 và 4,31 m). Đây là dấu hiệu hai track đổi ID từ frame 15.
+- **cam03, cam05:** không frame nào vượt 0,5° (cao nhất 0,24°).
+
+Chưa cờ nào của sequence 05 được xác nhận bằng ảnh (0/3), nên chưa có precision cho sequence này và vẫn giữ Hold.
 
 **Về tag:** `lock-d27` ban đầu trỏ tới commit `2f2b516`, sau đó được chuyển sang `9e62f76` để bật hai luật nhánh B (`support_drop`, `height_width_ratio`). Coach đồng ý trước khi dời tag, và tag được dời trước khi chạy sequence 05 (`flags_holdout.csv` commit ở `6ea1db8`, sau `9e62f76`). Giữa hai commit, `thresholds.yaml` chỉ thêm 4 tham số của hai luật mới và hai tên luật trong `rules_on`; sáu ngưỡng và `calib_deg` giữ nguyên. Chạy lại 8 luật trên sequence 01–04 vẫn ra đúng 10 cờ cũ. Hai luật mới không báo cờ nào trên sequence 05.
 
@@ -58,7 +71,7 @@ Phiếu QC có 15 dòng camera × sequence: **4 Release, 8 Rework, 3 Hold**. Tá
 | seq03 · track 4 và 6 · frame 12–19 | Rework | `LBL` | Gán lại ID, `implied_speed` và `size_drift` ra 0 cờ |
 | seq04 · track 5 · frame 0–19 | Rework | `LBL` | Thu cuboid từ 9,50 m về khoảng 4,5–4,7 m và `size_plausible` ra 0 cờ |
 | seq04 · track 90 · frame 4–11 | Rework | `LBL`/`MDL` | Xóa box ma và `no_support` ra 0 cờ |
-| seq05 · cam01, cam03, cam05 | Hold | chưa kiểm | Mở ảnh xác nhận 3 cờ, đo xe đỗ / xe chạy từng camera |
+| seq05 · cam01, cam03, cam05 | Hold | chưa kiểm | Xác nhận 3 cờ bằng ảnh trong CVAT |
 | seq02 · cả 3 camera; seq04 · cam03 | Release | không có | Không có |
 
 Các camera và track còn lại của sequence 01, 03 và 04 được Release sau khi tách riêng các đơn vị lỗi. Chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`.
@@ -76,4 +89,4 @@ Coach cho phép dùng AI trên số liệu và mã nguồn, không đưa ảnh v
 | Ai | Công cụ | Dùng vào việc gì | Kiểm lại bằng cách nào |
 | --- | --- | --- | --- |
 | P1 | Claude Code | Đọc 4 bảng `track_health_0N.csv` và gợi ý khoảng ngưỡng; tính số theo frame từ `labels.json` (độ chồng cuboid seq02 track 7 và 9, tỉ lệ điểm LiDAR, tỉ lệ h/w); soát `qc6.csv`, `decision.md`, báo cáo nhóm; soạn nháp báo cáo cá nhân P1 | P1 tự chọn từng ngưỡng theo chỗ gãy trong phân bố; chạy `fusion_checks_l2.py` trên seq 01–04 ra đúng 10 cờ; tự mở 2 lượt CVAT seq02 để kiểm số độ chồng; đếm lại 15 dòng `qc6.csv` (4 Release, 8 Rework, 3 Hold); đọc và sửa lại báo cáo cá nhân bằng lời của mình. Không đưa ảnh camera hay ảnh chụp CVAT vào AI |
-| P5 | Claude Code | Vẽ phân bố track_health, dựng 5 slide và soạn báo cáo nhóm từ các tệp trong `ket-qua/` | Chạy lại bộ kiểm tra trên sequence 01–04: trùng 10 cờ, 4 bảng track_health và bảng xe đỗ / xe chạy |
+| P5 | Claude Code | Vẽ phân bố track_health, dựng 5 slide, soạn báo cáo nhóm từ các tệp trong `ket-qua/`, đo độ lệch sequence 05 và bổ sung số đo này vào `qc6.csv`, `decision.md` | Chạy lại bộ kiểm tra trên sequence 01–04: trùng 10 cờ, 4 bảng track_health và bảng xe đỗ / xe chạy |
