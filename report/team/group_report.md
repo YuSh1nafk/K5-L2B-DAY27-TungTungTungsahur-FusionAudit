@@ -89,4 +89,4 @@ Coach cho phép dùng AI trên số liệu và mã nguồn, không đưa ảnh v
 | Ai | Công cụ | Dùng vào việc gì | Kiểm lại bằng cách nào |
 | --- | --- | --- | --- |
 | P1 | Claude Code | Đọc 4 bảng `track_health_0N.csv` và gợi ý khoảng ngưỡng; tính số theo frame từ `labels.json` (độ chồng cuboid seq02 track 7 và 9, tỉ lệ điểm LiDAR, tỉ lệ h/w); soát `qc6.csv`, `decision.md`, báo cáo nhóm; soạn nháp báo cáo cá nhân P1 | P1 tự chọn từng ngưỡng theo chỗ gãy trong phân bố; chạy `fusion_checks_l2.py` trên seq 01–04 ra đúng 10 cờ; tự mở 2 lượt CVAT seq02 để kiểm số độ chồng; đếm lại 15 dòng `qc6.csv` (4 Release, 8 Rework, 3 Hold); đọc và sửa lại báo cáo cá nhân bằng lời của mình. Không đưa ảnh camera hay ảnh chụp CVAT vào AI |
-| P5 | Claude Code | Vẽ phân bố track_health, dựng 5 slide, soạn báo cáo nhóm từ các tệp trong `ket-qua/`, đo độ lệch sequence 05 và bổ sung số đo này vào `qc6.csv`, `decision.md` | Chạy lại bộ kiểm tra trên sequence 01–04: trùng 10 cờ, 4 bảng track_health và bảng xe đỗ / xe chạy |
+| P5 | Claude Code | Vẽ phân bố track_health,| Chạy lại bộ kiểm tra trên sequence 01–04 |
