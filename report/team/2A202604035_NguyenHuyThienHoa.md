@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyen Huy Thien Hoa
 - MSSV: 2A202604035
-- Email: Mambo
+- Email: hoa76lqd@gmail.com
 - Bí danh & vai trò trong nhóm: P3 · Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; phụ trách giữ CVAT `sequence_03`)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
