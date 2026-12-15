@@ -13,9 +13,9 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Hoang Duy Vuong    | 2A202603350  |  YuSh1n  | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | Nguyen The Tung    | 2A202603320  | Entity-Solo   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | Nguyen Huy Thien Hoa    | 2A202604035  | Mambo   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
+|   1 | Hoang Duy Vuong    | 2A202603350  |  duyvuong12333@gmail.com  | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
+|   2 | Nguyen The Tung    | 2A202603320  | entity-solo@users.noreply.github.com   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   3 | Nguyen Huy Thien Hoa    | 2A202604035  | hoa76lqd@gmail.com   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
 |   4 | Pham Trung Thanh    | 2A202604050  | thanhpham.tt74@gmail.com   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
 |   5 | Le Tuan Anh    | 2A202604064  | letuananhcntt05-star   | P5      | Điều phối (giữ giờ, 5 slide) |
 

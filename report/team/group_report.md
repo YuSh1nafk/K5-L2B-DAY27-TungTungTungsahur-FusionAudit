@@ -43,7 +43,7 @@ Chạy với ngưỡng và luật tại tag `lock-d27` (commit `9e62f76`), khôn
 
 Nhóm chưa mở ảnh nào của sequence 05 (0/3 cờ), nên chưa có precision cho sequence này và chưa kết luận nguyên nhân.
 
-**Về tag:** `lock-d27` ban đầu trỏ tới commit `2f2b516`, sau đó được chuyển sang `9e62f76` để bật hai luật nhánh B (`support_drop`, `height_width_ratio`). Sáu ngưỡng và `calib_deg` giống nhau ở hai commit. Hai luật mới không báo cờ nào trên sequence 05.
+**Về tag:** `lock-d27` ban đầu trỏ tới commit `2f2b516`, sau đó được chuyển sang `9e62f76` để bật hai luật nhánh B (`support_drop`, `height_width_ratio`). Coach đồng ý trước khi dời tag, và tag được dời trước khi chạy sequence 05 (`flags_holdout.csv` commit ở `6ea1db8`, sau `9e62f76`). Giữa hai commit, `thresholds.yaml` chỉ thêm 4 tham số của hai luật mới và hai tên luật trong `rules_on`; sáu ngưỡng và `calib_deg` giữ nguyên. Chạy lại 8 luật trên sequence 01–04 vẫn ra đúng 10 cờ cũ. Hai luật mới không báo cờ nào trên sequence 05.
 
 ## 4. Quyết định bàn giao và điều kiện
 
@@ -75,4 +75,5 @@ Coach cho phép dùng AI trên số liệu và mã nguồn, không đưa ảnh v
 
 | Ai | Công cụ | Dùng vào việc gì | Kiểm lại bằng cách nào |
 | --- | --- | --- | --- |
+| P1 | Claude Code | Đọc 4 bảng `track_health_0N.csv` và gợi ý khoảng ngưỡng; tính số theo frame từ `labels.json` (độ chồng cuboid seq02 track 7 và 9, tỉ lệ điểm LiDAR, tỉ lệ h/w); soát `qc6.csv`, `decision.md`, báo cáo nhóm; soạn nháp báo cáo cá nhân P1 | P1 tự chọn từng ngưỡng theo chỗ gãy trong phân bố; chạy `fusion_checks_l2.py` trên seq 01–04 ra đúng 10 cờ; tự mở 2 lượt CVAT seq02 để kiểm số độ chồng; đếm lại 15 dòng `qc6.csv` (4 Release, 8 Rework, 3 Hold); đọc và sửa lại báo cáo cá nhân bằng lời của mình. Không đưa ảnh camera hay ảnh chụp CVAT vào AI |
 | P5 | Claude Code | Vẽ phân bố track_health, dựng 5 slide và soạn báo cáo nhóm từ các tệp trong `ket-qua/` | Chạy lại bộ kiểm tra trên sequence 01–04: trùng 10 cờ, 4 bảng track_health và bảng xe đỗ / xe chạy |
