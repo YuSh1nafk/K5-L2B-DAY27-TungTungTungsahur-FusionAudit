@@ -2,29 +2,77 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
+- Tên nhóm: TungTungTungsahur (K5 · L2B)
+- Nhánh thực hiện: B
 - Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+Nhóm chọn ngưỡng từ phân bố của 41 track trong sequence 01–04. Lý do đầy đủ nằm trong `ket-qua/thresholds.yaml`.
+
+| Ngưỡng | Giá trị | Con số làm căn cứ |
+| --- | ---: | --- |
+| `calib_deg` | 0,5 | Tiêu chí lô, giữ nguyên |
+| `calib_min_frames` | 3 | seq01 cam03 vượt 0,5° suốt 12 frame liền; hai camera còn lại của seq01 cao nhất 0,21° |
+| `moving_px` | 6,0 | Chênh xe chạy − xe đỗ theo frame ở seq01 cao nhất 3,8 px |
+| `size_cv` | 0,015 | 38/41 track bằng 0; ba track còn lại 0,0208, 0,021 và 0,1111 |
+| `yaw_jump_deg` | 120 | 40/41 track bằng 0°, một track 180° |
+| `v_max_car_ms` | 30 | Tốc độ từng frame ở seq01 cao nhất 14,1 m/s |
+| `no_support_frames` | 3 | seq01 mọi box ≥ 345 điểm; track nghi ngờ seq04 track 90 có 0 điểm suốt 8 frame |
+
+**Kết quả trên sequence 01–04:** 10 cờ, đã xem 10/10, đúng 8/10. Hai cờ sai đều là `size_drift` ở seq03 track 4 và 6: kích thước đổi vì hai xe đổi ID tại frame 12, không phải box trôi. `sequence_02` có 0 cờ và độ lệch 1,6–3,1 px ở cả 3 camera. Bảng theo từng luật ở `ket-qua/check_report.md`.
+
+**Calibration và đồng bộ**, tách bằng độ lệch trung vị của xe đỗ và xe chạy trên cùng camera:
+
+| Đoạn | Xe đỗ | Xe chạy | Chạy − đỗ | Kết luận |
+| --- | ---: | ---: | ---: | --- |
+| seq01 · cam03 · frame 8–19 | 18,7 px | 20,5 px | +1,8 px | Calibration (`SNS`) |
+| seq03 · cam05 · frame 0–9 | 1,9 px | 12,5 px | +10,6 px | Đồng bộ (`SNS`/`PRC`) |
+
+**Quỹ lượt mở ảnh đã dùng:** `10 / 30` lượt (seq01: 3, seq02: 2, seq03: 3, seq04: 2). Coach xác nhận mở cả 3 camera trong cùng một frame tính 1 lượt. Chi tiết trong `ket-qua/audit_log.csv`.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+Chạy với ngưỡng và luật tại tag `lock-d27` (commit `9e62f76`), không sửa ngưỡng sau khi có kết quả. `ket-qua/flags_holdout.csv` có 3 cờ:
 
-...
+| Luật | Đối tượng | Frame | Giá trị | Nghi vấn | Đã xem ảnh |
+| --- | --- | --- | --- | --- | --- |
+| `calib_step` | cam01 | 12–19 | 0,75° | Calibration (`SNS`) | Chưa kiểm |
+| `implied_speed` | track 3 | 14–15 | 95 m/s | Đổi ID với track 8 (`LBL`) | Chưa kiểm |
+| `implied_speed` | track 8 | 14–15 | 91 m/s | Đổi ID với track 3 (`LBL`) | Chưa kiểm |
+
+Nhóm chưa mở ảnh nào của sequence 05 (0/3 cờ), nên chưa có precision cho sequence này và chưa kết luận nguyên nhân.
+
+**Về tag:** `lock-d27` ban đầu trỏ tới commit `2f2b516`, sau đó được chuyển sang `9e62f76` để bật hai luật nhánh B (`support_drop`, `height_width_ratio`). Sáu ngưỡng và `calib_deg` giống nhau ở hai commit. Hai luật mới không báo cờ nào trên sequence 05.
 
 ## 4. Quyết định bàn giao và điều kiện
 
-Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
+Phiếu QC có 15 dòng camera × sequence: **4 Release, 8 Rework, 3 Hold**. Tám dòng Rework đến từ 7 đơn vị lỗi:
 
-...
+| Đơn vị | Quyết định | Mã | Điều kiện mở lại |
+| --- | --- | --- | --- |
+| seq01 · cam03 · frame 8–19 | Rework | `SNS` | Hiệu chuẩn lại, độ lệch trung vị ≤ 0,5° và `calib_step` ra 0 cờ |
+| seq01 · track 3 · frame 10–19 | Rework | `LBL` | Sửa chiều dài cuboid (4,35 → 5,44 m) và `size_drift` ra 0 cờ |
+| seq03 · cam05 · frame 0–9 | Rework | `SNS`/`PRC` | Sửa timestamp, hiệu chạy − đỗ ≤ 6,0 px và `moving_only` ra 0 cờ |
+| seq03 · track 2 · frame 6–9 | Rework | `LBL` | Xoay lại hướng 180° và `yaw_flip` ra 0 cờ |
+| seq03 · track 4 và 6 · frame 12–19 | Rework | `LBL` | Gán lại ID, `implied_speed` và `size_drift` ra 0 cờ |
+| seq04 · track 5 · frame 0–19 | Rework | `LBL` | Thu cuboid từ 9,50 m về khoảng 4,5–4,7 m và `size_plausible` ra 0 cờ |
+| seq04 · track 90 · frame 4–11 | Rework | `LBL`/`MDL` | Xóa box ma và `no_support` ra 0 cờ |
+| seq05 · cam01, cam03, cam05 | Hold | chưa kiểm | Mở ảnh xác nhận 3 cờ, đo xe đỗ / xe chạy từng camera |
+| seq02 · cả 3 camera; seq04 · cam03 | Release | không có | Không có |
 
-## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
+Các camera và track còn lại của sequence 01, 03 và 04 được Release sau khi tách riêng các đơn vị lỗi. Chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`.
 
-- Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- Nếu có làm phần cộng điểm Xưởng tính năng CVAT: xem `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`.
+## 5. Tổng hợp đóng góp và phần nâng cao
+
+- Đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
+- **Nhánh B:** hai luật `support_drop` và `height_width_ratio` trong `scripts/fusion_checks_l2.py`, có kiểm thử trong `tests/test_branch_b_rules.py`; bảng xe đỗ / xe chạy cho 12 camera × sequence trong `ket-qua/check_report.md`. Hai luật chưa bắt được lỗi nào trên cả 5 sequence, nên chưa có bằng chứng về khả năng phát hiện.
+- **Xưởng tính năng CVAT:** nhóm không làm.
+
+### Nhật ký dùng AI
+
+Coach cho phép dùng AI trên số liệu và mã nguồn, không đưa ảnh vào. Thành viên khác có dùng AI thì thêm một dòng vào bảng.
+
+| Ai | Công cụ | Dùng vào việc gì | Kiểm lại bằng cách nào |
+| --- | --- | --- | --- |
+| P5 | Claude Code | Vẽ phân bố track_health, dựng 5 slide và soạn báo cáo nhóm từ các tệp trong `ket-qua/` | Chạy lại bộ kiểm tra trên sequence 01–04: trùng 10 cờ, 4 bảng track_health và bảng xe đỗ / xe chạy |
